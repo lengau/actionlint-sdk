@@ -2,12 +2,13 @@ summary: Launch workshop with actionlint SDK
 
 prepare: |
   envsubst '${BASE}' <workshop.yaml.in >workshop.yaml
-  workshop launch
+  workshop launch --verbose --wait-on-error
 
 restore: |
   workshop remove || true
 
 execute: |
+  workshop info | grep -E "status:\s+ready"
   workshop exec -- actionlint -version
 
 debug: |
