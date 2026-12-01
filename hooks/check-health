@@ -1,7 +1,7 @@
 #!/bin/bash
 
 if ! sudo -u workshop --login bash -c "command -v actionlint >/dev/null && actionlint -version >/dev/null"; then
-  workshopctl set-health error \"actionlint not available on PATH\"
+  workshopctl set-health error "actionlint not available on PATH"
   exit 0
 fi
 
